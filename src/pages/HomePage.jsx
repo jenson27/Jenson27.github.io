@@ -4,7 +4,7 @@ import { entryPath } from "../lib/routes.js";
 
 export default function HomePage() {
   const projects = content.project || [];
-  const featured = projects.find((project) => project.slug === "project4");
+  const featured = projects.find((project) => project.slug === "project5");
   const selected = ["project2", "project3"].map((slug) => projects.find((project) => project.slug === slug)).filter(Boolean);
   return (
     <BaseLayout activeItem="home">
@@ -18,7 +18,7 @@ export default function HomePage() {
         </div>
         {featured && <a href={entryPath("projects", featured)} className="reveal group block overflow-hidden rounded-3xl border border-base-content/10 bg-base-200/60 shadow-2xl transition hover:-translate-y-1 hover:border-primary/40" style={{ animationDelay: "200ms" }}>
           <div className="overflow-hidden"><img src={featured.thumbnail} alt="ASCIIMotion terminal preview" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]" /></div>
-          <div className="flex items-center justify-between gap-4 p-5"><div><p className="mb-2 font-mono-code text-xs uppercase tracking-[0.16em] text-primary">Featured project</p><h2 className="font-display text-xl font-bold">{featured.title}</h2><p className="mt-1 text-sm text-base-content/65">Turn video into animated ASCII art.</p></div><span aria-hidden="true" className="text-2xl text-primary transition-transform group-hover:translate-x-1">↗</span></div>
+          <div className="flex items-center justify-between gap-4 p-5"><div><p className="mb-2 font-mono-code text-xs uppercase tracking-[0.16em] text-primary">Featured project</p><h2 className="font-display text-xl font-bold">{featured.title}</h2><p className="mt-1 text-sm text-base-content/65">{featured.description}</p></div><span aria-hidden="true" className="text-2xl text-primary transition-transform group-hover:translate-x-1">↗</span></div>
         </a>}
       </section>
       <section className="pb-8">
