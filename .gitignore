@@ -19,3 +19,6 @@ pnpm-debug.log*
 
 # Generated Markdown data
 /src/content.generated.json
+
+# Agents
+.agents/*
